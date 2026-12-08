@@ -1,0 +1,3 @@
+allowBuilds:
+  esbuild: true
+  '@atom/sdk@https://codeload.github.com/lordbagel42/atom/tar.gz/9ca23fb1688c95347c2722014afbe08aecba94a3#path:/packages/sdk': true
