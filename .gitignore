@@ -25,4 +25,5 @@ vite.config.ts.timestamp-*
 # SQLite
 /data
 *.db
-/.amp
+/.amp/portals
+/.amp/in

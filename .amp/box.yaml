@@ -1,0 +1,7 @@
+build: pnpm install --frozen-lockfile && pnpm build
+source: false
+artifacts: [build, drizzle, node_modules, package.json]
+services:
+  web:
+    # adapter-node needs its public address to accept form posts and build redirects.
+    command: sh -c 'ORIGIN="$AMP_DEPLOYMENT_URL" exec node build/index.js'

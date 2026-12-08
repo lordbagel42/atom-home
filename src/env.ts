@@ -2,8 +2,15 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 
 const optional = (value: string | undefined) => value || undefined;
 
+// On an Amp Box, everything the app writes must live in the deployment's data folder.
+const dataDir = process.env.AMP_DEPLOYMENT_DATA_DIRECTORY || 'data';
+
 export const variables = defineEnvVars({
-	DATABASE_URL: { description: 'The database connection string, such as file:data/home.db.' },
+	DATABASE_URL: {
+		description:
+			'The database connection string. Defaults to home.db in the Box data folder, or in data/.',
+		schema: (value: string | undefined) => value || `file:${dataDir}/home.db`
+	},
 	ATOM_URL: {
 		description: 'The Atom server this app builds on.',
 		schema: (value: string | undefined) => (value || 'https://atom.raygen.dev').replace(/\/$/, '')
@@ -29,6 +36,6 @@ export const variables = defineEnvVars({
 	},
 	AGENT_SESSIONS_DIR: {
 		description: 'Where the assistant keeps its conversations.',
-		schema: (value: string | undefined) => value || 'data/agent-sessions'
+		schema: (value: string | undefined) => value || `${dataDir}/agent-sessions`
 	}
 });
