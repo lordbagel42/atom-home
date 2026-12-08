@@ -14,5 +14,7 @@ export default defineConfig({
 			},
 			adapter: adapter()
 		})
-	]
+	],
+	server: { allowedHosts: true },
+	ssr: { external: ['libfx', '@libsql/client'] }
 });
