@@ -1,0 +1,17 @@
+# ServerOS deploys this on every push to main; see README.md.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: '3003'
+      # adapter-node needs its public address to accept form posts and build redirects.
+      ORIGIN: https://atom-home.raygen.dev
+      AMP_DEPLOYMENT_DATA_DIRECTORY: /data
+    volumes:
+      - data:/data
+    ports:
+      - '3003:3003'
+
+volumes:
+  data:
