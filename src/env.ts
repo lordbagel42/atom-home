@@ -2,13 +2,13 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 
 const optional = (value: string | undefined) => value || undefined;
 
-// On an Amp Box, everything the app writes must live in the deployment's data folder.
+// In production, everything the app writes must live in this folder, which compose.yaml mounts.
 const dataDir = process.env.AMP_DEPLOYMENT_DATA_DIRECTORY || 'data';
 
 export const variables = defineEnvVars({
 	DATABASE_URL: {
 		description:
-			'The database connection string. Defaults to home.db in the Box data folder, or in data/.',
+			'The database connection string. Defaults to home.db in the deployment data folder, or in data/.',
 		schema: (value: string | undefined) => value || `file:${dataDir}/home.db`
 	},
 	ATOM_URL: {
