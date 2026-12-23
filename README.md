@@ -31,4 +31,6 @@ pnpm dev
 
 The server must run continuously, since it runs the automations. In production, set adapter-node's `ORIGIN` to the app's public address.
 
+https://atom-home.raygen.dev runs in raygen's homelab toolbox (LXC 224, `lxcs/toolbox` in pulumi-homelab). ServerOS deploys `compose.yaml` there as the app `atom-home` on every push to `main`. Its database is in the volume `serveros-atom-home_data`.
+
 Checks: `pnpm check` and `pnpm lint`.
